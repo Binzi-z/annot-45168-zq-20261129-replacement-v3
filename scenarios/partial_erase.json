@@ -1,0 +1,12 @@
+{
+  "capacity": 6,
+  "buffers": ["frame"],
+  "aliases": {"full": ["frame", 0], "inner": ["frame", 2]},
+  "secrets": {"frame": [[17, 34, 51, 68, 85, 102], [9, 18, 27, 36, 45, 54]]},
+  "inputs": {"flag": [[1], [0]]},
+  "callbacks": {},
+  "top": [
+    {"erase": {"alias": "inner", "start": 0, "stop": 2}},
+    {"pub": ["full", 0, 6]}
+  ]
+}

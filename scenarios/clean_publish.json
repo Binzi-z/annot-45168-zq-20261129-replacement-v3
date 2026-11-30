@@ -1,0 +1,35 @@
+{
+  "capacity": 6,
+  "buffers": ["frame"],
+  "aliases": {
+    "full": ["frame", 0],
+    "inner": ["frame", 2]
+  },
+  "secrets": {
+    "frame": [
+      [17, 34, 51, 68, 85, 102],
+      [9, 18, 27, 36, 45, 54]
+    ]
+  },
+  "inputs": {
+    "flag": [[1], [0]]
+  },
+  "callbacks": {
+    "probe": {
+      "width": 2,
+      "returns": "t",
+      "body": [
+        {"asg": ["t", 0, {"var": "flag", "index": 0}]},
+        {"asg": ["t", 1, {"ite": [["flag", 0, 1]],
+                           "then": {"var": "flag", "index": 0},
+                           "else": {"const": 0}}]}
+      ]
+    }
+  },
+  "top": [
+    {"erase": {"alias": "inner", "start": 0, "stop": 2}},
+    {"call": ["probe", "t"]},
+    {"erase": {"alias": "full", "start": 0, "stop": 6}},
+    {"pub": ["full", 0, 6]}
+  ]
+}
